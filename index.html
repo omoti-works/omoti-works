@@ -3,17 +3,226 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>お話しできるところ</title>
+  <title>全て、効率化。</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+
+    /* ヘッダー */
+    header {
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 1.2rem;
+      letter-spacing: 0.05em;
+      color: #0f172a;
+      text-decoration: none;
+    }
+
+    /* ヒーローエリア（メインビジュアル） */
+    .hero {
+      text-align: center;
+      padding: 100px 20px 80px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+
+    /* 切り替わる文字のアニメーション用 */
+    .rotating-word {
+      display: inline-block;
+      color: #2563eb; /* アクセントカラー */
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .rotating-word.fade-out {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: #64748b;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    /* コンテンツ一覧（ポータル風のカード配置） */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      text-align: center;
+      color: #334155;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 28px;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-bottom: 20px;
+    }
+
+    .card-link {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #2563eb;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+  </style>
 </head>
-<body style="text-align: center; padding-top: 50px; font-family: sans-serif;">
+<body>
 
-  <h1>ようこそ！</h1>
-  <p>下のボタンからDiscordに参加できます。</p>
+  <header>
+    <a href="#" class="logo">MY PORTAL</a>
+  </header>
 
-  <!-- あなたのコード（URLだけ自分の招待リンクに書き換えてください） -->
-  <a href="https://discord.gg/hEsg58FmEP" target="_blank" rel="noopener noreferrer" style="display: inline-block; background-color: #5865F2; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">
-    Discordに参加する
-  </a>
+  <main>
+    <section class="hero">
+      <h1 class="hero-title">
+        <span id="rotating-text" class="rotating-word">全て、</span>効率化。
+      </h1>
+      <p class="hero-sub">
+        日々の作業や学習をもっとシンプルに、もっと速く。<br>
+        目的に合わせたツール・コンテンツをまとめています。
+      </p>
+    </section>
+
+    <section class="container">
+      <h2 class="section-title">コンテンツ一覧</h2>
+      <div class="card-grid">
+        <a href="#study" class="card">
+          <div>
+            <span class="card-tag">STUDY</span>
+            <h3>勉強の効率化</h3>
+            <p>暗記サポートや学習スケジュール管理など、日々の勉強を助けるツール。</p>
+          </div>
+          <span class="card-link">開く →</span>
+        </a>
+
+        <a href="#work" class="card">
+          <div>
+            <span class="card-tag">WORK</span>
+            <h3>仕事の効率化</h3>
+            <p>タスク整理やルーティン作業の短縮に使える便利なWebツール。</p>
+          </div>
+          <span class="card-link">開く →</span>
+        </a>
+
+        <a href="#life" class="card">
+          <div>
+            <span class="card-tag">LIFE</span>
+            <h3>日常の効率化</h3>
+            <p>ちょっとした計算やメモなど、毎日の手間を減らすミニアプリ。</p>
+          </div>
+          <span class="card-link">開く →</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 MY PORTAL
+  </footer>
+
+  <script>
+    // 切り替えたい言葉のリスト
+    const words = ["全て、", "勉強を、", "仕事を、", "日常を、"];
+    let currentIndex = 0;
+    const textElement = document.getElementById("rotating-text");
+
+    setInterval(() => {
+      // フェードアウトさせる
+      textElement.classList.add("fade-out");
+
+      // アニメーション完了後に文字を差し替えてフェードイン
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % words.length;
+        textElement.textContent = words[currentIndex];
+        textElement.classList.remove("fade-out");
+      }, 400); // CSSのtransition時間（0.4s）と合わせる
+
+    }, 2500); // 2.5秒ごとに切り替え
+  </script>
 
 </body>
 </html>
